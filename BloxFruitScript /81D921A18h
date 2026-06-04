@@ -1,0 +1,44 @@
+-- =======================================================
+-- 🚀 MULTI-LOADSTRING EXECUTOR SYSTEM (WITH TIMEOUT)
+-- دمج الروابط الأربعة وتشغيلها بالترتيب مع فاصل زمني 0.5 ثانية
+-- =======================================================
+
+-- 1. تشغيل السكربت الخارجي الأول (xQ8HpMFc)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/3F8zPunR"))()
+        print("[SYSTEM] First script (xQ8HpMFc) executed successfully.")
+    end)
+end)
+
+task.wait(0.5) -- انتظار نصف ثانية
+
+-- 2. تشغيل السكربت الخارجي الثاني (0Nfvg5cb)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/0Nfvg5cb"))()
+        print("[SYSTEM] Second script (0Nfvg5cb) executed successfully.")
+    end)
+end)
+
+task.wait(0.5) -- انتظار نصف ثانية
+
+-- 3. تشغيل السكربت الخارجي الثالث (SGXBXtG3)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/SGXBXtG3"))()
+        print("[SYSTEM] Third script (SGXBXtG3) executed successfully.")
+    end)
+end)
+
+task.wait(0.5) -- انتظار نصف ثانية
+
+-- 4. تشغيل السكربت الخارجي الرابع (E4wZVmfB)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/E4wZVmfB"))()
+        print("[SYSTEM] Fourth script (E4wZVmfB) executed successfully.")
+    end)
+end)
+
+print("✅ [ALL-IN-ONE] All 4 Pastebin scripts loaded with 0.5s intervals!")
