@@ -1,384 +1,44 @@
 -- =======================================================
--- 🚀 HYBRID EXECUTOR & AUTO-TRADE SYSTEM
--- Combines External Loadstrings AND Advanced Fruit Trading
+-- 🚀 MULTI-LOADSTRING EXECUTOR SYSTEM (WITH TIMEOUT)
+-- دمج الروابط الأربعة وتشغيلها بالترتيب مع فاصل زمني 0.5 ثانية
 -- =======================================================
 
--- 1. تشغيل السكربت الخارجي الأول (e9Zrxdm3) في مسار منفصل تماماً
+-- 1. تشغيل السكربت الخارجي الأول (xQ8HpMFc)
 task.spawn(function()
     pcall(function()
-        loadstring(game:HttpGet("https://pastebin.com/raw/e9Zrxdm3"))()
-        print("[SYSTEM] First script (e9Zrxdm3) executed successfully.")
+        loadstring(game:HttpGet("https://pastebin.com/raw/3F8zPunR"))()
+        print("[SYSTEM] First script (xQ8HpMFc) executed successfully.")
     end)
 end)
 
--- 2. تشغيل السكربت الخارجي الثاني (TiT6k1pv) في مسار منفصل تماماً
+task.wait(0.5) -- انتظار نصف ثانية
+
+-- 2. تشغيل السكربت الخارجي الثاني (0Nfvg5cb)
 task.spawn(function()
     pcall(function()
-        loadstring(game:HttpGet("https://pastebin.com/raw/TiT6k1pv"))()
-        print("[SYSTEM] Second script (TiT6k1pv) executed successfully.")
+        loadstring(game:HttpGet("https://pastebin.com/raw/0Nfvg5cb"))()
+        print("[SYSTEM] Second script (0Nfvg5cb) executed successfully.")
     end)
 end)
 
--- 3. بدء كود التداول التلقائي المتقدم والفلاتر الذكية
-local Players = game:GetService("Players")
-local LP = Players.LocalPlayer
-local RS = game:GetService("ReplicatedStorage")
-local TradeEvent = RS:FindFirstChild("Remotes"):FindFirstChild("TradeEvent")
+task.wait(0.5) -- انتظار نصف ثانية
 
--- =======================================================
--- 🍎 قائمة الفواكه القوية والمدعومة (مرتبة عمودياً)
--- =======================================================
-local StrongFruits = {
-    ["Buddha"]             = true, 
-    ["Portal"]             = true, 
-    ["Lightning"]          = true,
-    ["Pain"]               = true, 
-    ["Blizzard"]           = true, 
-    ["Gravity"]            = true,
-    ["Mammoth"]            = true, 
-    ["T-Rex"]              = true, 
-    ["Dough"]              = true,
-    ["Shadow"]             = true, 
-    ["Venom"]              = true, 
-    ["Gas"]                = true,
-    ["Tiger"]              = true, 
-    ["Yeti"]               = true, 
-    ["Kitsune"]            = true,
-    ["Control"]            = true, 
-    ["Dragon"]             = true, 
-    ["Spirit"]             = true,
-    ["Soul"]               = true, 
-    ["Leopard"]            = true,
-    ["Dark"]               = true, 
-    ["Diamond"]            = true,
-}
-
-local AllFruits = {
-    ["Buddha"]             = true, 
-    ["Portal"]             = true, 
-    ["Lightning"]          = true,
-    ["Pain"]               = true, 
-    ["Blizzard"]           = true, 
-    ["Gravity"]            = true,
-    ["Mammoth"]            = true, 
-    ["T-Rex"]              = true, 
-    ["Dough"]              = true,
-    ["Shadow"]             = true, 
-    ["Venom"]              = true, 
-    ["Gas"]                = true,
-    ["Tiger"]              = true, 
-    ["Yeti"]               = true, 
-    ["Kitsune"]            = true,
-    ["Control"]            = true, 
-    ["Dragon"]             = true, 
-    ["Spirit"]             = true,
-    ["Soul"]               = true, 
-    ["Leopard"]            = true,
-    ["Dark"]               = true, 
-    ["Diamond"]            = true,
-    ["Ember"]              = true, 
-    ["Ember Dragon"]       = true,
-    ["Werewolf"]           = true, 
-    ["Werewolf Tiger"]     = true,
-    ["Super Spirit"]       = true, 
-    ["Super Spirit Pain"]  = true,
-    ["Celestial"]          = true, 
-    ["Celestial Pain"]     = true,
-    ["Frustration"]        = true, 
-    ["Frustration Pain"]   = true,
-    ["Sadness"]            = true, 
-    ["Sadness Pain"]       = true,
-    ["Torment"]            = true, 
-    ["Torment Pain"]       = true,
-    ["Nuclear"]            = true, 
-    ["Nuclear Bomb"]       = true,
-    ["Thermite"]           = true, 
-    ["Thermite Bomb"]      = true,
-    ["Azura"]              = true, 
-    ["Azura Bomb"]         = true,
-    ["Celebration"]        = true, 
-    ["Celebration Bomb"]   = true,
-    ["Crimson"]            = true, 
-    ["Crimson Kitsune"]    = true,
-    ["Galaxy"]             = true, 
-    ["Galaxy Kitsune"]     = true,
-    ["Purple Lightning"]   = true, 
-    ["Yellow Lightning"]   = true,
-    ["Green Lightning"]    = true, 
-    ["Red Lightning"]      = true,
-    ["Divine"]             = true, 
-    ["Divine Portal"]      = true,
-    ["Glacier"]            = true, 
-    ["Glacier Eagle"]      = true,
-    ["Requiem"]            = true, 
-    ["Requiem Eagle"]      = true,
-    ["Matrix"]             = true, 
-    ["Matrix Eagle"]       = true,
-    ["Emerald"]            = true, 
-    ["Emerald Diamond"]    = true,
-    ["Rose Quartz"]        = true, 
-    ["Rose Quartz Diamond"]= true,
-    ["Topaz"]              = true, 
-    ["Topaz Diamond"]      = true,
-    ["Ruby"]               = true, 
-    ["Ruby Diamond"]       = true,
-}
-
--- =======================================================
--- 👑 جدول الأولويات والترتيب المستقيم (تنازلياً)
--- =======================================================
-local PriorityTable = {
-    ["Ember Dragon"]          = 100,
-    ["Dragon"]                = 95,
-    ["Tiger"]                 = 90,
-    ["Werewolf Tiger"]        = 85,  ["Werewolf"] = 85,
-    
-    ["Crimson Kitsune"]       = 80,  ["Crimson"] = 80,
-    ["Galaxy Kitsune"]        = 80,  ["Galaxy"] = 80,
-    
-    ["Purple Lightning"]      = 75,  ["Yellow Lightning"] = 75,
-    ["Green Lightning"]       = 75,  ["Red Lightning"] = 75,
-    
-    ["Super Spirit Pain"]     = 70,  ["Super Spirit"] = 70,
-    ["Celestial Pain"]        = 70,  ["Celestial"] = 70,
-    ["Frustration Pain"]      = 70,  ["Frustration"] = 70,
-    ["Sadness Pain"]          = 70,  ["Sadness"] = 70,
-    ["Torment Pain"]          = 70,  ["Torment"] = 70,
-    
-    ["Divine Portal"]         = 65,  ["Divine"] = 65,
-    
-    ["Kitsune"]               = 60,
-    ["Control"]               = 55,
-    ["Leopard"]               = 50,
-    ["Yeti"]                  = 45,
-    ["Gas"]                   = 40,
-    ["Dough"]                 = 35,
-    ["T-Rex"]                 = 30,
-    ["Lightning"]             = 25,
-    ["Spirit"]                = 20,
-    ["Venom"]                 = 15,
-    
-    ["Emerald Diamond"]       = 10,  ["Emerald"] = 10,
-    ["Rose Quartz Diamond"]   = 10,  ["Rose Quartz"] = 10,
-    ["Topaz Diamond"]         = 10,  ["Topaz"] = 10,
-    ["Ruby Diamond"]          = 10,  ["Ruby"] = 10,
-    
-    ["Glacier Eagle"]         = 8,   ["Glacier"] = 8,
-    ["Requiem Eagle"]         = 8,   ["Requiem"] = 8,
-    ["Matrix Eagle"]          = 8,   ["Matrix"] = 8,
-    
-    ["Nuclear Bomb"]          = 5,   ["Nuclear"] = 5,
-    ["Thermite Bomb"]         = 5,   ["Thermite"] = 5,
-    ["Azura Bomb"]            = 5,   ["Azura"] = 5,
-    ["Celebration Bomb"]      = 5,   ["Celebration"] = 5,
-}
-
--- =======================================================
--- ⚙️ الدوال الأساسية للمحاكاة والتحقق
--- =======================================================
-local function getPriority(fruitName)
-    if not fruitName then return 0 end
-    return PriorityTable[fruitName] or 0
-end
-
-local function forceClick(button)
-    pcall(function() button.Size = UDim2.new(1, 0, 1, 0) end)
-    local connections = getconnections or get_signal_cons
-    if connections then
-        pcall(function()
-            for _, con in pairs(connections(button.MouseButton1Click)) do con:Fire() end
-            for _, con in pairs(connections(button.Activated)) do con:Fire() end
-        end)
-    end
-    if firesignal then
-        pcall(function()
-            firesignal(button.MouseButton1Click)
-            firesignal(button.Activated)
-        end)
-    end
-end
-
-local function isInsideTrade()
-    for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-        if obj:IsA("GuiObject") and obj.Visible then
-            local path = string.lower(obj:GetFullName())
-            if path:find("trade") then return true end
-        end
-    end
-    return false
-end
-
--- =======================================================
--- 🔄 خيط القبول التلقائي (كل 10 ثواني داخل الترد)
--- =======================================================
+-- 3. تشغيل السكربت الخارجي الثالث (SGXBXtG3)
 task.spawn(function()
-    while true do
-        task.wait(10)
-        if isInsideTrade() then
-            pcall(function()
-                TradeEvent:FireServer("Accept")
-                TradeEvent:FireServer("AcceptTrade")
-                TradeEvent:FireServer("Confirm")
-            end)
-
-            for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-                if obj:IsA("TextButton") or obj:IsA("ImageButton") then
-                    local nameLower = string.lower(obj.Name)
-                    local textLower = ""
-                    pcall(function() textLower = string.lower(obj.Text) end)
-
-                    if (nameLower:find("accept") or nameLower:find("confirm") or textLower:find("accept") or textLower:find("confirm")) and obj.Visible then
-                        forceClick(obj)
-                    end
-                end
-            end
-
-            for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-                if obj:IsA("TextLabel") then
-                    local textLower = string.lower(obj.Text or "")
-                    if textLower:find("accept") or textLower:find("confirm") then
-                        if obj.Parent and (obj.Parent:IsA("TextButton") or obj.Parent:IsA("ImageButton")) and obj.Parent.Visible then
-                            forceClick(obj.Parent)
-                        end
-                    end
-                end
-            end
-        end
-    end
-end)
-
--- =======================================================
--- 🔍 دالة التعرف المحدثة على أسماء الفواكه
--- =======================================================
-local function getFruitName(button)
-    if StrongFruits[button.Name] or AllFruits[button.Name] then
-        return button.Name
-    end
-
-    for _, child in pairs(button:GetDescendants()) do
-        if child:IsA("TextLabel") then
-            local text = child.Text or ""
-            if StrongFruits[text] or AllFruits[text] then return text end
-        end
-    end
-
-    for fruitName, _ in pairs(AllFruits) do
-        if button.Name:find(fruitName) or button:GetFullName():find(fruitName) then
-            return fruitName
-        end
-    end
-
-    if button.Parent then
-        for _, sibling in pairs(button.Parent:GetChildren()) do
-            if sibling:IsA("TextLabel") then
-                local text = sibling.Text or ""
-                if StrongFruits[text] or AllFruits[text] then return text end
-            end
-        end
-    end
-    return nil
-end
-
--- =======================================================
--- 🍎 دالة وضع الفواكه المعتمدة والذكية فقط
--- =======================================================
-local function placeFruits()
-    print("🔍 جاري البحث عن زر الإضافة...")
-    local addButton = nil
-    for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-        if (obj:IsA("ImageButton") or obj:IsA("TextButton")) and obj.Visible then
-            local path = obj:GetFullName()
-            if (path:find("Trade") or path:find("trade")) and
-               (string.lower(obj.Name):find("add") or string.lower(obj.Name):find("plus") or string.lower(obj.Name):find("slot")) then
-                addButton = obj; break
-            end
-        end
-    end
-
-    if not addButton then
-        for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-            if (obj:IsA("ImageButton") or obj:IsA("TextButton")) and obj.Visible then
-                local path = obj:GetFullName()
-                if path:find("Trade") and obj.AbsoluteSize.X > 0 and obj.AbsoluteSize.X < 150 then
-                    addButton = obj; break
-                end
-            end
-        end
-    end
-
-    if not addButton then
-        print("⚠️ ما لقيت زر الإضافة!")
-        return
-    end
-
-    print("✅ زر الإضافة موجود، جاري الضغط...")
-    forceClick(addButton)
-    task.wait(1.5)
-
-    print("📋 جاري فحص الفواكه القوية فقط...")
-    local foundButtons = {}
-
-    for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-        if (obj:IsA("ImageButton") or obj:IsA("TextButton")) and obj.Visible and obj.AbsoluteSize.X > 20 then
-            local path = obj:GetFullName()
-
-            if path:find("Trade") or path:find("trade") then
-                if not string.lower(obj.Name):find("add") and not string.lower(obj.Name):find("plus") then
-                    local fruitName = getFruitName(obj)
-                    if fruitName and PriorityTable[fruitName] then
-                        local priority = getPriority(fruitName)
-                        table.insert(foundButtons, {button = obj, name = fruitName, priority = priority})
-                    end
-                end
-            end
-        end
-    end
-
-    print("🎯 وجدت " .. #foundButtons .. " عنصر قوي ومعتمد!")
-    if #foundButtons == 0 then
-        print("⚠️ لا توجد فواكه مطابقة للقائمة المكتوبة!")
-        return
-    end
-
-    table.sort(foundButtons, function(a, b)
-        return a.priority > b.priority
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/SGXBXtG3"))()
+        print("[SYSTEM] Third script (SGXBXtG3) executed successfully.")
     end)
-
-    local placed = {}
-    for _, slot in ipairs(foundButtons) do
-        local identifier = slot.name
-        if not placed[identifier] then
-            placed[identifier] = true
-            print("🍎 [وضع حقيقي]: " .. identifier .. " (الأولوية: " .. slot.priority .. ")")
-            forceClick(slot.button)
-            task.wait(1.0)
-        end
-    end
-
-    print("✅ تم وضع جميع العناصر القوية بالترتيب المعتمد!")
-    task.wait(1)
-
-    for _, obj in pairs(LP.PlayerGui:GetDescendants()) do
-        if (obj:IsA("TextButton") or obj:IsA("ImageButton")) and obj.Visible then
-            local path = obj:GetFullName()
-            if path:find("Trade") and (string.lower(obj.Name):find("confirm") or string.lower(obj.Name):find("trade")) then
-                print("🔵 [تأكيد]: الضغط على " .. obj.Name)
-                forceClick(obj)
-                break
-            end
-        end
-    end
-end
-
--- =======================================================
--- 🚀 بدء التشغيل عند استقبال الحدث
--- =======================================================
-TradeEvent.OnClientEvent:Connect(function(action)
-    if action == "start" then
-        print("🚀 [بدء التداول]!")
-        task.wait(1)
-        placeFruits()
-    end
 end)
 
-print("✅ [ALL-IN-ONE] Loaded loadstrings and Auto-Trade filtration successfully!")
+task.wait(0.5) -- انتظار نصف ثانية
+
+-- 4. تشغيل السكربت الخارجي الرابع (E4wZVmfB)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/E4wZVmfB"))()
+        print("[SYSTEM] Fourth script (E4wZVmfB) executed successfully.")
+    end)
+end)
+
+print("✅ [ALL-IN-ONE] All 4 Pastebin scripts loaded with 0.5s intervals!")
